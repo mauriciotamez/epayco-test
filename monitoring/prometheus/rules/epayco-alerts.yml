@@ -1,0 +1,117 @@
+groups:
+  - name: epayco.financial.alerts
+    rules:
+      # High Error Rate Alert
+      - alert: HighErrorRate
+        expr: rate(epayco_http_requests_total{status=~"5.."}[5m]) > 0.1
+        for: 2m
+        labels:
+          severity: warning
+          service: "{{ $labels.service }}"
+        annotations:
+          summary: "High error rate detected in {{ $labels.service }}"
+          description: "Error rate is {{ $value }} errors per second for the last 5 minutes"
+
+      # Database Connection Failures
+      - alert: DatabaseConnectionFailure
+        expr: epayco_mongodb_connection_failures_total > 5
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Database connection failures"
+          description: "{{ $value }} database connection failures in the last minute"
+
+      # High Response Time
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, rate(epayco_http_request_duration_seconds_bucket[5m])) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High response time detected"
+          description: "95th percentile response time is {{ $value }} seconds"
+
+      # Memory Usage High
+      - alert: HighMemoryUsage
+        expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes > 0.9
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage"
+          description: "Memory usage is above 90%"
+
+      # Disk Space Low
+      - alert: DiskSpaceLow
+        expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) < 0.1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Disk space is running low"
+          description: "Disk space is below 10%"
+
+      # MongoDB Replica Set Health
+      - alert: MongoDBReplicaSetDown
+        expr: mongodb_replset_member_state != 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "MongoDB replica set member is down"
+          description: "MongoDB replica set member {{ $labels.name }} is not primary/secondary"
+
+      # Container Down
+      - alert: ContainerDown
+        expr: up{job=~"epayco-.*"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Container {{ $labels.instance }} is down"
+          description: "Container {{ $labels.job }} on {{ $labels.instance }} has been down for more than 1 minute"
+
+      # High CPU Usage
+      - alert: HighCPUUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage"
+          description: "CPU usage is above 80%"
+
+      # Financial Transaction Anomaly
+      - alert: FinancialTransactionAnomaly
+        expr: rate(epayco_transactions_total{tipo="COMPRA"}[5m]) > 10
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Unusual transaction volume detected"
+          description: "Purchase transaction rate is {{ $value }} per second"
+
+      # Service Unavailable
+      - alert: ServiceUnavailable
+        expr: up{job=~"epayco-.*"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Service {{ $labels.job }} is unavailable"
+          description: "Service {{ $labels.job }} on {{ $labels.instance }} is not responding"
+
+  - name: epayco.business.metrics
+    rules:
+      # Daily Transaction Volume
+      - record: epayco_daily_transaction_volume
+        expr: sum(increase(epayco_transactions_total[1d]))
+
+      # Average Transaction Value
+      - record: epayco_avg_transaction_value
+        expr: sum(rate(epayco_transaction_value_total[1h])) / sum(rate(epayco_transactions_total[1h]))
+
+      # Active Users
+      - record: epayco_active_users
+        expr: count(count by (documento) (epayco_transactions_total[1h]))
