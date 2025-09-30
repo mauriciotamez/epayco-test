@@ -51,7 +51,11 @@ openssl rand -base64 64 | tr -d "\n" > secrets/jwt_secret.txt
 echo "Generating encryption key..."
 openssl rand -hex 32 | tr -d "\n" > secrets/encryption_key.txt
 
+echo "Generating MongoDB keyfile for replica set authentication..."
+openssl rand -base64 756 > secrets/mongodb_keyfile
+
 chmod 600 secrets/*.txt
+chmod 600 secrets/mongodb_keyfile
 
 cat > secrets/.gitignore << 'EOF'
 *.txt
@@ -64,6 +68,7 @@ required_secrets=(
     "email_password.txt"
     "jwt_secret.txt"
     "encryption_key.txt"
+    "mongodb_keyfile"
 )
 
 all_good=true
