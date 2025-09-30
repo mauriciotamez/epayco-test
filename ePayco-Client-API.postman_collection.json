@@ -1,0 +1,383 @@
+{
+  "info": {
+    "name": "ePayco Client API Service",
+    "description": "Colección de Postman para testing exclusivo del Client API Service (Gateway) - Puerto 3001",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "1. Verificaciones de Salud",
+      "item": [
+        {
+          "name": "Salud Client API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Swagger Client API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/docs",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "docs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Gestión de Clientes",
+      "item": [
+        {
+          "name": "Registrar Cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"12345678\",\n  \"nombres\": \"Juan Pérez\",\n  \"email\": \"juan@example.com\",\n  \"telefono\": \"3001234567\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/registrocliente",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "clientes", "registro"]
+            }
+          }
+        },
+        {
+          "name": "Registrar Cliente (Duplicado)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"12345678\",\n  \"nombres\": \"Juan Pérez Duplicado\",\n  \"email\": \"duplicate@example.com\",\n  \"telefono\": \"3009876543\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/registrocliente",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "clientes", "registro"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Operaciones de Billetera",
+      "item": [
+        {
+          "name": "Recargar Billetera",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"12345678\",\n  \"telefono\": \"3001234567\",\n  \"valor\": 50000\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/billetera/recarga",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "billetera", "recarga"]
+            }
+          }
+        },
+        {
+          "name": "Recargar Billetera (Monto Grande)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"12345678\",\n  \"telefono\": \"3001234567\",\n  \"valor\": 100000\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/billetera/recarga",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "billetera", "recarga"]
+            }
+          }
+        },
+        {
+          "name": "Consultar Saldo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/billetera/saldo?documento=12345678&telefono=3001234567",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "billetera", "saldo"],
+              "query": [
+                {
+                  "key": "documento",
+                  "value": "12345678"
+                },
+                {
+                  "key": "telefono",
+                  "value": "3001234567"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Operaciones de Compra",
+      "item": [
+        {
+          "name": "Iniciar Compra",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"12345678\",\n  \"telefono\": \"3001234567\",\n  \"valor\": 25000,\n  \"descripcion\": \"Compra en tienda online\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/billetera/compra",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "billetera", "compra"]
+            }
+          }
+        },
+        {
+          "name": "Iniciar Compra (Fondos Insuficientes)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"12345678\",\n  \"telefono\": \"3001234567\",\n  \"valor\": 500000,\n  \"descripcion\": \"Compra muy costosa\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/billetera/compra",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "billetera", "compra"]
+            }
+          }
+        },
+        {
+          "name": "Confirmar Compra (Token Válido)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSesion\": \"REEMPLAZAR_CON_ID_SESION_REAL\",\n  \"token\": \"REEMPLAZAR_CON_TOKEN_REAL\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/billetera/confirmar-compra",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "billetera", "confirmar-compra"]
+            }
+          }
+        },
+        {
+          "name": "Confirmar Compra (Token Inválido)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSesion\": \"id-sesion-invalido\",\n  \"token\": \"000000\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/billetera/confirmar-compra",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "billetera", "confirmar-compra"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Pruebas de Errores",
+      "item": [
+        {
+          "name": "Formato de Documento Inválido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"123\",\n  \"nombres\": \"Usuario de Prueba\",\n  \"email\": \"test@example.com\",\n  \"telefono\": \"3001234567\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/registrocliente",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "clientes", "registro"]
+            }
+          }
+        },
+        {
+          "name": "Formato de Email Inválido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"87654321\",\n  \"nombres\": \"Usuario de Prueba\",\n  \"email\": \"email-invalido\",\n  \"telefono\": \"3001234567\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/registrocliente",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "clientes", "registro"]
+            }
+          }
+        },
+        {
+          "name": "Campos Requeridos Faltantes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"87654321\",\n  \"nombres\": \"Usuario de Prueba\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/registrocliente",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "clientes", "registro"]
+            }
+          }
+        },
+        {
+          "name": "Cliente No Encontrado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/billetera/saldo?documento=99999999&telefono=3009999999",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "billetera", "saldo"],
+              "query": [
+                {
+                  "key": "documento",
+                  "value": "99999999"
+                },
+                {
+                  "key": "telefono",
+                  "value": "3009999999"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Documentación",
+      "item": [
+        {
+          "name": "Swagger UI",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/docs",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "docs"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
