@@ -351,7 +351,7 @@ graph TB
 
 ```bash
 # Clonar repositorio
-git clone <repository-url>
+git clone https://github.com/mauriciotamez/epayco-test.git
 cd epayco-test
 
 # Ejecutar setup automático
